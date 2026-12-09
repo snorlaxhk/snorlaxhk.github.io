@@ -1,138 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICQ Papers - Titan Chemistry</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICQ Chemistry Papers | Titan Chemistry Portal</title>
   <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #fff;
+      --ink: #1f2430;
+      --muted: #667085;
+      --brand: #6f5cff;
+      --brand2: #2d7df6;
+      --line: #e8eaf2;
+      --soft: #f0edff;
+    }
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
       margin: 0;
-      padding: 2.5rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
     }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .top-bar {
+    .hero {
+      background: linear-gradient(135deg, #4930a3, #7b61ff 65%, #8aa5ff);
+      color: #fff;
+      padding: 56px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      letter-spacing: .5px;
+    }
+    .hero p {
+      margin: 14px 0 0;
+      font-size: 18px;
+      opacity: .92;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto 18px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .nav a {
+      color: #4b5bdc;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 10px 0 24px;
+    }
+    .search {
+      flex: 1;
+      min-width: 230px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      font-size: 16px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .chip:hover {
+      background: #f9fafb;
+    }
+    .year {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      margin: 18px 0;
+      box-shadow: 0 10px 30px rgba(30, 40, 90, .06);
+      overflow: hidden;
+    }
+    .year summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 22px 24px;
+      font-size: 24px;
+      font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 1.5rem;
     }
-    .back-btn {
-      color: #3b82f6;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .back-btn:hover { color: #1d4ed8; }
-    .notice-pill {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 6px 12px;
+    .year summary::-webkit-details-marker { display: none; }
+    .count {
+      font-size: 13px;
+      background: var(--soft);
+      color: #5b45d6;
       border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 700;
     }
-    header {
-      margin-bottom: 2rem;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 1.5rem;
+    .section {
+      padding: 0 24px 22px;
     }
-    h1 { font-size: 2rem; margin: 0 0 0.5rem 0; }
-    p.subtitle { color: #64748b; margin: 0; font-size: 1rem; }
+    .section h3 {
+      font-size: 17px;
+      margin: 6px 0 12px;
+      color: #344054;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
-    .card {
-      background: #ffffff;
+    .item {
+      border: 1px solid var(--line);
+      background: #fbfcff;
       border-radius: 16px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      border: 1px solid #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 185px;
+      padding: 14px;
     }
-    .card h3 { margin: 0 0 0.5rem 0; font-size: 1.25rem; color: #1e293b; }
-    .card p { color: #64748b; font-size: 0.9rem; line-height: 1.4; margin: 0; flex-grow: 1; }
+    .item-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #30384a;
+    }
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .btn {
       display: inline-block;
-      text-align: center;
-      background: #3b82f6;
-      color: #ffffff;
-      padding: 0.55rem 1.2rem;
-      border-radius: 8px;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-top: 1.2rem;
-      transition: background 0.15s;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
     }
-    .btn:hover { background: #2563eb; }
+    .paper {
+      background: var(--brand2);
+      color: white;
+    }
+    .marking {
+      background: #19a974;
+      color: white;
+    }
+    .disabled {
+      background: #eef0f5;
+      color: #98a2b3;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px;
+    }
+    .note {
+      background: #fff;
+      border-left: 5px solid var(--brand);
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin: 0 0 20px;
+      color: #475467;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 42px 16px; }
+      .year summary { font-size: 21px; padding: 18px; }
+      .section { padding: 0 18px 18px; }
+      .nav { align-items: flex-start; flex-direction: column; }
+    }
   </style>
 </head>
 <body>
+  <header class="hero">
+    <h1>🧪 ICQ Chemistry Papers</h1>
+    <p>International Chemistry Quiz past papers and official answers</p>
+  </header>
 
-  <div class="container">
-    <div class="top-bar">
-      <a href="../" class="back-btn">← Back to Titan Chemistry Portal</a>
-      <span class="notice-pill">🔒 Sign in with @pkc.edu.hk to view</span>
-    </div>
-
-    <header>
-      <h1>🧪 International Chemistry Quiz (ICQ)</h1>
-      <p class="subtitle">Past papers and official answers (2007 – 2025) organized by grade.</p>
-    </header>
-
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Gd 7 – 8</h3>
-          <p>Junior Division past papers and answers across all years.</p>
-        </div>
-        <a href="PASTE_GD_7_8_FOLDER_LINK" target="_blank" rel="noopener" class="btn">Open Folder</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Gd 9</h3>
-          <p>Intermediate Division (Grade 9) past papers and answers.</p>
-        </div>
-        <a href="PASTE_GD_9_FOLDER_LINK" target="_blank" rel="noopener" class="btn">Open Folder</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Gd 10</h3>
-          <p>Intermediate Division (Grade 10) past papers and answers.</p>
-        </div>
-        <a href="PASTE_GD_10_FOLDER_LINK" target="_blank" rel="noopener" class="btn">Open Folder</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Gd 11</h3>
-          <p>Senior Division (Grade 11) past papers and answers (2007–2025).</p>
-        </div>
-        <a href="PASTE_GD_11_FOLDER_LINK" target="_blank" rel="noopener" class="btn">Open Folder</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3>Gd 12</h3>
-          <p>Final Division (Grade 12) past papers and answers.</p>
-        </div>
-        <a href="PASTE_GD_12_FOLDER_LINK" target="_blank" rel="noopener" class="btn">Open Folder</a>
-      </div>
-    </div>
+  <div class="nav">
+    <a href="https://snorlaxhk.github.io/">← Back to Titan Chemistry Portal</a>
+    <span class="chip">🔒 Sign in with @pkc.edu.hk to view</span>
   </div>
 
-</body>
-</html>
+  <main class="wrap">
+    <div class="note">Click any grade bar below to view past papers by year, or use the search box to filter by grade or year (e.g. Gd 11, 2024).</div>
+
+    <div class="toolbar">
+      <input id="search" class="search" placeholder="Search, e.g. Gd 11, 2025, 2018..." />
+      <button class="chip" onclick="expandAll()">Expand all</button>
+      <button class="chip" onclick="collapseAll()">Collapse all</button>
+    </div>
+
+    <!-- ==================== GD 7 - 8 ==================== -->
+    <details class="year" data-year="Gd 7 - 8">
+      <summary><span>📘 Gd 7 – 8 (Junior Division)</span><span class="count">Coming soon</span></summary>
+      <div class="section">
+        <h3>📝 Past Papers</h3>
+        <div class="grid">
+          <div class="item" data-search="Gd 7 Gd 8 Junior 2025 Question Marking">
+            <div class="item-title">2025</div>
+            <div class="buttons">
+              <a class="btn paper" href="#" target="_blank" rel="noopener">Question</a>
+              <a class="btn marking" href="#" target="_blank" rel="noopener">Marking</a>
+            </div>
